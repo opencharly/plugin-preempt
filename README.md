@@ -54,7 +54,7 @@ They exercise the externalized dispatch over the in-proc reverse channel, the
   (stop/start over the reverse channel), `schema/preempt.cue`,
   `params/cue_types_gen.go`, `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy` + the witness beds).
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Platforms
 
