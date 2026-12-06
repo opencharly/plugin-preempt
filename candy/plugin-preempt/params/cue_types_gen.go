@@ -2,11 +2,20 @@
 
 package params
 
-// #PreemptPlugin documents the command the plugin serves. The plugin OWNS the status/restore grammar +
-// the lease-table formatting and reaches its peer verb:arbiter via InvokeProvider — there is no
-// plugin_input to validate here (args are plain CLI tokens).
+// plugin-preempt's OWN self-contained CUE schema — the SINGLE SOURCE for this plugin's
+// declaration surface, served over the Describe channel (there is no schema-less
+// plugin). SELF-CONTAINED: it references no base def, so it compiles STANDALONE (the
+// property the SDK's serve-side compile and `cue exp gengotypes` both need).
+//
+// The plugin serves `verb:arbiter` (the exclusive/shared resource arbiter, reached
+// peer-to-peer via InvokeProvider) and `command:preempt` (the operator CLI). Neither
+// declares a structured plugin_input, so this schema DOCUMENTS the capability pair.
 type PreemptPlugin struct {
-	Command string `yaml:"command,omitempty" json:"command"`
-
+	// What the plugin does, in one line (the public-docs surface).
 	Contract string `yaml:"contract,omitempty" json:"contract"`
+
+	// The capabilities the plugin serves.
+	Verbs []any/* CUE closed list */ `yaml:"verbs,omitempty" json:"verbs"`
+
+	Commands []any/* CUE closed list */ `yaml:"commands,omitempty" json:"commands"`
 }
