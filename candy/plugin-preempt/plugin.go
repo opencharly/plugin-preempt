@@ -39,8 +39,6 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-const calver = "2026.183.0000"
-
 // NewProvider returns the arbiter+command provider for in-proc registration or out-of-proc serving.
 func NewProvider() pb.ProviderServer { return &provider{} }
 
@@ -49,11 +47,10 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // InputDef), plus this plugin's OWN self-contained #PreemptPlugin schema (schema/preempt.cue,
 // via sdk.NewMeta → BuildCapabilities) served over Describe — there is NO schema-less plugin.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta(calver,
-		[]sdk.ProvidedCapability{
-			{Class: "verb", Word: "arbiter"},
-			{Class: "command", Word: "preempt"},
-		},
+	return sdk.NewMeta([]sdk.ProvidedCapability{
+		{Class: "verb", Word: "arbiter"},
+		{Class: "command", Word: "preempt"},
+	},
 		schemaFS)
 }
 
